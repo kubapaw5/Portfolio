@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jan Kowalski | Fotografia</title>
+    
+    <!-- Google Fonts: Inter (tekst główny) oraz Playfair Display (eleganckie nagłówki) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        dark: {
+                            950: '#0a0a0a',
+                            900: '#121212',
+                            800: '#1c1c1c',
+                            700: '#2a2a2a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Dodatkowe style dla płynnych animacji i efektów hover -->
+    <style>
+        /* Delikatne przyciemnienie scrollbara w motywie dark mode */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2a2a2a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #404040;
+        }
+
+        /* Animacja pojawiania się elementów galerii podczas filtrowania */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.97); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .gallery-item-animate {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-dark-950 text-zinc-200 font-sans antialiased selection:bg-zinc-200 selection:text-dark-950">
+
+    <!-- ================= NAWIGACJA (STICKY HEADER) ================= -->
+    <header id="navbar" class="fixed top-0 left-0 w-full z-40 transition-all duration-300 bg-transparent">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
+            <!-- Logo / Nazwa fotografa - tutaj możesz zmienić swoje imię i nazwisko -->
+            <a href="#start" class="font-serif text-xl md:text-2xl tracking-wide text-white hover:opacity-80 transition-opacity">
+                Jan Kowalski <span class="text-zinc-500 font-sans text-sm tracking-widest uppercase ml-1 hidden sm:inline">| Fotografia</span>
+            </a>
+
+            <!-- Linki nawigacyjne (Desktop) -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm tracking-widest uppercase text-zinc-300">
+                <a href="#start" class="hover:text-white transition-colors py-2">Start</a>
+                <a href="#portfolio" class="hover:text-white transition-colors py-2">Portfolio</a>
+                <a href="#o-mnie" class="hover:text-white transition-colors py-2">O mnie</a>
+                <a href="#kontakt" class="px-5 py-2.5 border border-zinc-600 rounded-full hover:bg-white hover:text-dark-950 hover:border-white transition-all">Kontakt</a>
+            </nav>
+
+            <!-- Przycisk menu mobilnego (Hamburger) -->
+            <button id="mobile-menu-btn" aria-label="Otwórz menu" class="md:hidden text-white p-2 focus:outline-none">
+                <svg id="icon-menu" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+                <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Rozwijane menu mobilne -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-900/95 backdrop-blur-md border-b border-dark-700">
+            <nav class="flex flex-col px-6 py-6 space-y-4 text-center text-sm tracking-widest uppercase">
+                <a href="#start" class="mobile-link py-2 text-zinc-300 hover:text-white transition-colors">Start</a>
+                <a href="#portfolio" class="mobile-link py-2 text-zinc-300 hover:text-white transition-colors">Portfolio</a>
+                <a href="#o-mnie" class="mobile-link py-2 text-zinc-300 hover:text-white transition-colors">O mnie</a>
+                <a href="#kontakt" class="mobile-link py-2 text-white font-medium hover:opacity-80 transition-opacity">Kontakt</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ================= SEKCJA HERO (START) ================= -->
+    <section id="start" class="relative w-full h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
+        <!-- Zdjęcie w tle - podmień link w atrybucie src na własne zdjęcie -->
+        <img 
+            src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=80" 
+            onerror="this.onerror=null; this.src='https://placehold.co/1920x1080/121212/ffffff?text=Zdjecie+Glowne';"
+            alt="Krajobraz górski o zmierzchu" 
+            class="absolute inset-0 w-full h-full object-cover object-center scale-105"
+        >
+        <!-- Delikatny gradient przyciemniający zdjęcie dla lepszej czytelności tekstu -->
+        <div class="absolute inset-0 bg-gradient-to-b from-dark-950/70 via-dark-950/40 to-dark-950"></div>
+
+        <!-- Treść główna Hero -->
+        <div class="relative z-10 text-center px-6 max-w-4xl mx-auto mt-12">
+            <p class="text-zinc-300 text-xs md:text-sm tracking-[0.3em] uppercase mb-4">Fotografia Artystyczna & Komercyjna</p>
+            <h1 class="font-serif text-4xl sm:text-5xl md:text-7xl text-white font-normal leading-tight mb-6">
+                Zatrzymuję emocje <br class="hidden sm:block">i światło w kadrze
+            </h1>
+            <p class="text-zinc-300 text-base md:text-lg font-light max-w-2xl mx-auto mb-10 leading-relaxed">
+                Minimalistyczne portrety, surowe krajobrazy oraz autentyczna fotografia uliczna tworzona z pasją do detalu.
+            </p>
+            <a href="#portfolio" class="inline-flex items-center gap-3 px-8 py-4 bg-white text-dark-950 rounded-full text-sm font-medium tracking-wider uppercase hover:bg-zinc-200 transition-all shadow-lg hover:shadow-white/10">
+                Zobacz portfolio
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- ================= SEKCJA PORTFOLIO (GALERIA) ================= -->
+    <section id="portfolio" class="py-24 md:py-32 px-6 md:px-12 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+            <div>
+                <p class="text-zinc-500 text-xs tracking-[0.25em] uppercase mb-2">Wybrane prace</p>
+                <h2 class="font-serif text-3xl md:text-5xl text-white">Portfolio</h2>
+            </div>
+
+            <!-- Interaktywne filtry kategorii -->
+            <div class="flex flex-wrap gap-2" id="filter-buttons">
+                <button data-filter="all" class="filter-btn active px-5 py-2 rounded-full text-xs tracking-widest uppercase transition-all bg-white text-dark-950 font-medium">
+                    Wszystkie
+                </button>
+                <button data-filter="portret" class="filter-btn px-5 py-2 rounded-full text-xs tracking-widest uppercase transition-all bg-dark-800 text-zinc-300 hover:bg-dark-700 hover:text-white border border-dark-700">
+                    Portret
+                </button>
+                <button data-filter="krajobraz" class="filter-btn px-5 py-2 rounded-full text-xs tracking-widest uppercase transition-all bg-dark-800 text-zinc-300 hover:bg-dark-700 hover:text-white border border-dark-700">
+                    Krajobraz
+                </button>
+                <button data-filter="ulica" class="filter-btn px-5 py-2 rounded-full text-xs tracking-widest uppercase transition-all bg-dark-800 text-zinc-300 hover:bg-dark-700 hover:text-white border border-dark-700">
+                    Ulica
+                </button>
+            </div>
+        </div>
+
+        <!-- Siatka zdjęć (generowana dynamicznie przez JavaScript z tablicy galleryData) -->
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Zdjęcia pojawią się tutaj automatycznie -->
+        </div>
+    </section>
+
+    <!-- ================= SEKCJA O MNIE ================= -->
+    <section id="o-mnie" class="py-24 md:py-32 bg-dark-900 border-y border-dark-800">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <!-- Lewa kolumna: Portret fotografa -->
+            <div class="lg:col-span-5">
+                <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-dark-700 aspect-[4/5]">
+                    <!-- Podmień link poniżej na własne zdjęcie portretowe -->
+                    <img 
+                        src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?auto=format&fit=crop&w=1000&q=80" 
+                        onerror="this.onerror=null; this.src='https://placehold.co/800x1000/1c1c1c/ffffff?text=Portret+Fotografa';"
+                        alt="Portret fotografa z aparatem" 
+                        class="w-full h-full object-cover object-center grayscale hover:grayscale-0 transition-all duration-700"
+                    >
+                </div>
+            </div>
+
+            <!-- Prawa kolumna: Opis i sprzęt -->
+            <div class="lg:col-span-7 space-y-6">
+                <div>
+                    <p class="text-zinc-500 text-xs tracking-[0.25em] uppercase mb-2">Poznajmy się</p>
+                    <h2 class="font-serif text-3xl md:text-5xl text-white">Cześć, jestem Jan</h2>
+                </div>
+                
+                <div class="space-y-4 text-zinc-300 font-light leading-relaxed text-base md:text-lg">
+                    <p>
+                        Fotografią zajmuję się od ponad 7 lat. Moje podejście opiera się na naturalności, prostocie i szukaniu wyjątkowego światła tam, gdzie inni przechodzą obojętnie. Nie lubię sztucznego pozowania – stawiam na autentyczne emocje i ponadczasową estetykę.
+                    </p>
+                    <p>
+                        Na co dzień realizuję sesje portretowe, wizerunkowe oraz reportaże, a w wolnych chwilach uciekam w góry lub na ulice miast z jednym stałoogniskowym obiektywem, by ćwiczyć uważne obserwowanie świata.
+                    </p>
+                </div>
+
+                <!-- Lista sprzętu i osiągnięć -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-dark-700">
+                    <div>
+                        <h3 class="text-white text-sm font-medium tracking-wider uppercase mb-3">Mój sprzęt</h3>
+                        <ul class="space-y-2 text-sm text-zinc-400">
+                            <li class="flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-zinc-500"></span> Sony A7 IV (Pełna klatka)
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-zinc-500"></span> Sigma 35mm f/1.4 DG DN Art
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-zinc-500"></span> Sony FE 85mm f/1.8
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-white text-sm font-medium tracking-wider uppercase mb-3">W skrócie</h3>
+                        <ul class="space-y-2 text-sm text-zinc-400">
+                            <li class="flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-zinc-500"></span> Ponad 200 zrealizowanych sesji
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-zinc-500"></span> Publikacje w magazynach branżowych
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-zinc-500"></span> Dojazd na terenie całej Polski
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SEKCJA KONTAKT ================= -->
+    <section id="kontakt" class="py-24 md:py-32 px-6 md:px-12 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+            <!-- Dane kontaktowe -->
+            <div class="lg:col-span-5 space-y-8">
+                <div>
+                    <p class="text-zinc-500 text-xs tracking-[0.25em] uppercase mb-2">Współpraca</p>
+                    <h2 class="font-serif text-3xl md:text-5xl text-white mb-4">Porozmawiajmy o Twojej sesji</h2>
+                    <p class="text-zinc-400 font-light leading-relaxed">
+                        Szukasz fotografa na sesję portretową, wizerunkową lub inny projekt? Napisz do mnie – odpowiem zazwyczaj w ciągu 24 godzin.
+                    </p>
+                </div>
+
+                <!-- Bezpośrednie dane (zmień na własne) -->
+                <div class="space-y-5 pt-4">
+                    <div class="flex items-start gap-4">
+                        <div class="p-3 bg-dark-800 rounded-xl border border-dark-700 text-zinc-300">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-xs text-zinc-500 uppercase tracking-wider mb-0.5">E-mail</p>
+                            <a href="mailto:kontakt@jankowalski-foto.pl" class="text-white hover:text-zinc-300 transition-colors">kontakt@jankowalski-foto.pl</a>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="p-3 bg-dark-800 rounded-xl border border-dark-700 text-zinc-300">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-xs text-zinc-500 uppercase tracking-wider mb-0.5">Telefon</p>
+                            <a href="tel:+48123456789" class="text-white hover:text-zinc-300 transition-colors">+48 123 456 789</a>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="p-3 bg-dark-800 rounded-xl border border-dark-700 text-zinc-300">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-xs text-zinc-500 uppercase tracking-wider mb-0.5">Lokalizacja</p>
+                            <p class="text-white">Kraków / Cała Polska</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Media społecznościowe -->
+                <div class="pt-4">
+                    <p class="text-xs text-zinc-500 uppercase tracking-wider mb-3">Znajdź mnie w sieci</p>
+                    <div class="flex gap-3">
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="p-3 bg-dark-800 rounded-xl border border-dark-700 text-zinc-300 hover:bg-white hover:text-dark-950 hover:border-white transition-all">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="p-3 bg-dark-800 rounded-xl border border-dark-700 text-zinc-300 hover:bg-white hover:text-dark-950 hover:border-white transition-all">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formularz kontaktowy -->
+            <div class="lg:col-span-7">
+                <form id="contact-form" class="bg-dark-900 p-8 md:p-10 rounded-2xl border border-dark-800 space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="name" class="block text-xs uppercase tracking-wider text-zinc-400 mb-2">Imię i nazwisko *</label>
+                            <input type="text" id="name" required placeholder="Jan Nowak" class="w-full bg-dark-950 border border-dark-700 rounded-xl px-4 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-400 transition-colors">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-xs uppercase tracking-wider text-zinc-400 mb-2">Adres E-mail *</label>
+                            <input type="email" id="email" required placeholder="jan@przyklad.pl" class="w-full bg-dark-950 border border-dark-700 rounded-xl px-4 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-400 transition-colors">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="session-type" class="block text-xs uppercase tracking-wider text-zinc-400 mb-2">Rodzaj sesji</label>
+                        <select id="session-type" class="w-full bg-dark-950 border border-dark-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-zinc-400 transition-colors">
+                            <option value="Portret / Wizerunkowa">Sesja portretowa / wizerunkowa</option>
+                            <option value="Reportaż / Event">Reportaż / wydarzenie</option>
+                            <option value="Krajobraz / Wydruki">Zakup wydruków / krajobraz</option>
+                            <option value="Inne">Inny projekt</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="message" class="block text-xs uppercase tracking-wider text-zinc-400 mb-2">Wiadomość *</label>
+                        <textarea id="message" rows="4" required placeholder="Opowiedz krótko o swoim pomyśle lub preferowanym terminie..." class="w-full bg-dark-950 border border-dark-700 rounded-xl px-4 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-400 transition-colors resize-none"></textarea>
+                    </div>
+
+                    <!-- Komunikat zwrotny (sukces / błąd) -->
+                    <div id="form-status" class="hidden rounded-xl p-4 text-sm"></div>
+
+                    <button type="submit" id="submit-btn" class="w-full sm:w-auto px-8 py-4 bg-white text-dark-950 rounded-full text-sm font-medium tracking-wider uppercase hover:bg-zinc-200 transition-all cursor-pointer">
+                        Wyślij wiadomość
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= STOPKA (FOOTER) ================= -->
+    <footer class="border-t border-dark-800 bg-dark-950 py-10 px-6 text-center">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 tracking-wider">
+            <p>&copy; <span id="current-year"></span> Jan Kowalski Fotografia. Wszelkie prawa zastrzeżone.</p>
+            <p>Minimalistyczne portfolio fotograficzne</p>
+        </div>
+    </footer>
+
+    <!-- ================= LIGHTBOX (PODGLĄD NA PEŁNYM EKRANIE) ================= -->
+    <div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-sm flex items-center justify-center p-4 md:p-8" role="dialog" aria-modal="true">
+        <!-- Przycisk zamknięcia (X) -->
+        <button id="lightbox-close" aria-label="Zamknij podgląd" class="absolute top-6 right-6 z-50 p-3 text-zinc-400 hover:text-white bg-dark-900/60 hover:bg-dark-800 rounded-full transition-all">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+
+        <!-- Przycisk Poprzednie zdjęcie -->
+        <button id="lightbox-prev" aria-label="Poprzednie zdjęcie" class="absolute left-4 md:left-8 z-50 p-3 text-zinc-400 hover:text-white bg-dark-900/60 hover:bg-dark-800 rounded-full transition-all">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7"></path>
+            </svg>
+        </button>
+
+        <!-- Kontener zdjęcia i podpisu -->
+        <div class="relative max-w-5xl max-h-full flex flex-col items-center justify-center">
+            <img id="lightbox-img" src="" alt="" class="max-h-[75vh] md:max-h-[82vh] w-auto object-contain rounded-lg shadow-2xl">
+            <div class="mt-4 text-center">
+                <p id="lightbox-category" class="text-xs uppercase tracking-[0.25em] text-zinc-400 mb-1"></p>
+                <h3 id="lightbox-title" class="font-serif text-xl md:text-2xl text-white"></h3>
+            </div>
+        </div>
+
+        <!-- Przycisk Następne zdjęcie -->
+        <button id="lightbox-next" aria-label="Następne zdjęcie" class="absolute right-4 md:right-8 z-50 p-3 text-zinc-400 hover:text-white bg-dark-900/60 hover:bg-dark-800 rounded-full transition-all">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"></path>
+            </svg>
+        </button>
+    </div>
+
+    <!-- ================= SKRYPTY JAVASCRIPT ================= -->
+    <script>
+        /**
+         * DANE GALERII
+         * Aby dodać własne zdjęcia, po prostu podmień wartości "src" na linki do swoich plików
+         * (lub ścieżki lokalne, np. "zdjecia/moj-portret.jpg"), a następnie zmień tytuł i kategorię.
+         * Dostępne kategorie: 'portret', 'krajobraz', 'ulica'.
+         */
+        const galleryData = [
+            {
+                id: 1,
+                title: "Cisza w Tatrach",
+                category: "krajobraz",
+                categoryLabel: "Krajobraz",
+                src: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80"
+            },
+            {
+                id: 2,
+                title: "Złota godzina",
+                category: "portret",
+                categoryLabel: "Portret",
+                src: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=80"
+            },
+            {
+                id: 3,
+                title: "Deszczowy wieczór",
+                category: "ulica",
+                categoryLabel: "Ulica",
+                src: "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1200&q=80"
+            },
+            {
+                id: 4,
+                title: "Monochromatyczne spojrzenie",
+                category: "portret",
+                categoryLabel: "Portret",
+                src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1000&q=80"
+            },
+            {
+                id: 5,
+                title: "Mglisty poranek nad doliną",
+                category: "krajobraz",
+                categoryLabel: "Krajobraz",
+                src: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=80"
+            },
+            {
+                id: 6,
+                title: "Cienie miasta",
+                category: "ulica",
+                categoryLabel: "Ulica",
+                src: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1200&q=80"
+            },
+            {
+                id: 7,
+                title: "Północne wybrzeże",
+                category: "krajobraz",
+                categoryLabel: "Krajobraz",
+                src: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80"
+            },
+            {
+                id: 8,
+                title: "Naturalne światło",
+                category: "portret",
+                categoryLabel: "Portret",
+                src: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=1000&q=80"
+            },
+            {
+                id: 9,
+                title: "Nocny spacer",
+                category: "ulica",
+                categoryLabel: "Ulica",
+                src: "https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=1200&q=80"
+            }
+        ];
+
+        // Bieżący stan filtrów i Lightboxa
+        let currentFilter = 'all';
+        let currentLightboxIndex = 0;
+        let filteredPhotos = [...galleryData];
+
+        // Pobranie elementów DOM
+        const galleryGrid = document.getElementById('gallery-grid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxTitle = document.getElementById('lightbox-title');
+        const lightboxCategory = document.getElementById('lightbox-category');
+        const navbar = document.getElementById('navbar');
+
+        // Ustawienie aktualnego roku w stopce
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // 1. Zmiana tła nawigacji podczas przewijania strony
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-dark-950/90', 'backdrop-blur-md', 'border-b', 'border-dark-800');
+                navbar.classList.remove('bg-transparent');
+            } else {
+                navbar.classList.remove('bg-dark-950/90', 'backdrop-blur-md', 'border-b', 'border-dark-800');
+                navbar.classList.add('bg-transparent');
+            }
+        });
+
+        // 2. Obsługa menu mobilnego (Hamburger)
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconMenu = document.getElementById('icon-menu');
+        const iconClose = document.getElementById('icon-close');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+            iconMenu.classList.toggle('hidden');
+            iconClose.classList.toggle('hidden');
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) {
+                    toggleMobileMenu();
+                }
+            });
+        });
+
+        // 3. Renderowanie galerii zdjęć
+        function renderGallery(filter = 'all') {
+            currentFilter = filter;
+            filteredPhotos = filter === 'all' 
+                ? galleryData 
+                : galleryData.filter(photo => photo.category === filter);
+
+            galleryGrid.innerHTML = '';
+
+            filteredPhotos.forEach((photo, index) => {
+                const item = document.createElement('div');
+                item.className = 'group relative overflow-hidden rounded-xl bg-dark-900 border border-dark-800 aspect-[4/3] cursor-pointer gallery-item-animate';
+                item.setAttribute('data-index', index);
+                
+                item.innerHTML = `
+                    <img 
+                        src="${photo.src}" 
+                        onerror="this.onerror=null; this.src='https://placehold.co/800x600/1c1c1c/ffffff?text=Brak+Zdjecia';"
+                        alt="${photo.title}" 
+                        loading="lazy"
+                        class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-950/90 via-dark-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-[11px] uppercase tracking-[0.2em] text-zinc-400 mb-1 translate-y-2 group-hover:translate-y-0 transition-transform duration-300">${photo.categoryLabel}</span>
+                        <h3 class="font-serif text-xl text-white translate-y-2 group-hover:translate-y-0 transition-transform duration-300 delay-75">${photo.title}</h3>
+                    </div>
+                `;
+
+                item.addEventListener('click', () => openLightbox(index));
+                galleryGrid.appendChild(item);
+            });
+        }
+
+        // 4. Obsługa przycisków filtrowania
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Reset stylów wszystkich przycisków
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-white', 'text-dark-950', 'font-medium');
+                    b.classList.add('bg-dark-800', 'text-zinc-300', 'border', 'border-dark-700');
+                });
+                // Aktywacja wybranego przycisku
+                btn.classList.remove('bg-dark-800', 'text-zinc-300', 'border', 'border-dark-700');
+                btn.classList.add('bg-white', 'text-dark-950', 'font-medium');
+
+                const filterValue = btn.getAttribute('data-filter');
+                renderGallery(filterValue);
+            });
+        });
+
+        // 5. Funkcje Lightboxa (Podgląd pełnoekranowy)
+        function openLightbox(index) {
+            currentLightboxIndex = index;
+            updateLightboxContent();
+            lightbox.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Blokada przewijania tła
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('hidden');
+            document.body.style.overflow = ''; // Przywrócenie przewijania
+        }
+
+        function updateLightboxContent() {
+            const photo = filteredPhotos[currentLightboxIndex];
+            if (!photo) return;
+            lightboxImg.src = photo.src;
+            lightboxImg.alt = photo.title;
+            lightboxTitle.textContent = photo.title;
+            lightboxCategory.textContent = photo.categoryLabel;
+        }
+
+        function nextPhoto() {
+            currentLightboxIndex = (currentLightboxIndex + 1) % filteredPhotos.length;
+            updateLightboxContent();
+        }
+
+        function prevPhoto() {
+            currentLightboxIndex = (currentLightboxIndex - 1 + filteredPhotos.length) % filteredPhotos.length;
+            updateLightboxContent();
+        }
+
+        document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+        document.getElementById('lightbox-next').addEventListener('click', nextPhoto);
+        document.getElementById('lightbox-prev').addEventListener('click', prevPhoto);
+
+        // Zamknięcie Lightboxa po kliknięciu w ciemne tło wokół zdjęcia
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        // Obsługa klawiatury dla Lightboxa (ESC, strzałka w lewo/prawo)
+        document.addEventListener('keydown', (e) => {
+            if (lightbox.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') nextPhoto();
+            if (e.key === 'ArrowLeft') prevPhoto();
+        });
+
+        // 6. Obsługa formularza kontaktowego (symulacja wysyłki z walidacją)
+        const contactForm = document.getElementById('contact-form');
+        const formStatus = document.getElementById('form-status');
+        const submitBtn = document.getElementById('submit-btn');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            if (!name || !email || !message) {
+                showStatus('Proszę wypełnić wszystkie wymagane pola.', 'error');
+                return;
+            }
+
+            // Symulacja wysyłania
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Wysyłanie...';
+
+            setTimeout(() => {
+                showStatus(`Dziękuję, ${name}! Twoja wiadomość została wysłana. Odezwę się wkrótce.`, 'success');
+                contactForm.reset();
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Wyślij wiadomość';
+            }, 900);
+        });
+
+        function showStatus(text, type) {
+            formStatus.textContent = text;
+            formStatus.classList.remove('hidden', 'bg-emerald-950/80', 'text-emerald-300', 'border-emerald-800', 'bg-red-950/80', 'text-red-300', 'border-red-800');
+            formStatus.classList.add('border');
+            
+            if (type === 'success') {
+                formStatus.classList.add('bg-emerald-950/80', 'text-emerald-300', 'border-emerald-800');
+            } else {
+                formStatus.classList.add('bg-red-950/80', 'text-red-300', 'border-red-800');
+            }
+        }
+
+        // Inicjalne załadowanie galerii po otwarciu strony
+        renderGallery('all');
+    </script>
+</body>
+</html>
